@@ -3,20 +3,22 @@ import './styles/global.css';
 import profileEs from './data/es/profile.json';
 import skillsEs from './data/es/skills.json';
 import projectsEs from './data/es/projects.json';
+import postsEs from './data/es/posts.json';
 import experienceEs from './data/es/experience.json';
 import uiEs from './data/es/ui.json';
 
 import profileEn from './data/en/profile.json';
 import skillsEn from './data/en/skills.json';
 import projectsEn from './data/en/projects.json';
+import postsEn from './data/en/posts.json';
 import experienceEn from './data/en/experience.json';
 import uiEn from './data/en/ui.json';
 
 import { renderNavbar } from './components/Navbar.js';
 import { renderHero } from './components/Hero.js';
-import { renderTinyLMChat, setupTinyLMListeners } from './components/TinyLMChat.js';
 import { renderSkillsGrid } from './components/SkillsGrid.js';
 import { renderProjectsSection, renderProjectCards } from './components/ProjectsSection.js';
+import { renderPostsSection, setupPostsListeners } from './components/PostsSection.js';
 import { renderTimeline } from './components/Timeline.js';
 import { renderContactCard, setupCopyEmailListener } from './components/ContactCard.js';
 import { renderFooter } from './components/Footer.js';
@@ -26,6 +28,7 @@ const i18nData = {
     profile: profileEs,
     skills: skillsEs,
     projects: projectsEs,
+    posts: postsEs,
     experience: experienceEs,
     ui: uiEs
   },
@@ -33,6 +36,7 @@ const i18nData = {
     profile: profileEn,
     skills: skillsEn,
     projects: projectsEn,
+    posts: postsEn,
     experience: experienceEn,
     ui: uiEn
   }
@@ -51,9 +55,9 @@ function initApp() {
     <main class="w-full pt-16">
       <div class="flex flex-col w-full">
         ${renderHero(data.profile, data.ui)}
-        ${renderTinyLMChat(data.ui)}
-        ${renderSkillsGrid(data.skills, data.ui)}
+        ${renderPostsSection(data.posts, data.ui, currentLang)}
         ${renderProjectsSection(data.projects, data.ui)}
+        ${renderSkillsGrid(data.skills, data.ui)}
         ${renderTimeline(data.experience, data.ui)}
         ${renderContactCard(data.profile, data.ui)}
       </div>
@@ -64,20 +68,16 @@ function initApp() {
   // Attach dynamic event handlers
   setupLanguageSwitcherListeners();
   setupProjectFilterListeners(data.projects, data.ui);
+  setupPostsListeners(data.posts, data.ui, currentLang);
   setupCopyEmailListener();
-  setupTinyLMListeners(data.ui);
 }
 
 function setupLanguageSwitcherListeners() {
   const btnEs = document.getElementById('lang-btn-es');
   const btnEn = document.getElementById('lang-btn-en');
 
-  if (btnEs) {
-    btnEs.addEventListener('click', () => switchLanguage('es'));
-  }
-  if (btnEn) {
-    btnEn.addEventListener('click', () => switchLanguage('en'));
-  }
+  if (btnEs) btnEs.addEventListener('click', () => switchLanguage('es'));
+  if (btnEn) btnEn.addEventListener('click', () => switchLanguage('en'));
 }
 
 function switchLanguage(newLang) {
@@ -94,19 +94,16 @@ function setupProjectFilterListeners(projectsData, uiData) {
   if (!filterContainer || !gridContainer) return;
 
   const buttons = filterContainer.querySelectorAll('.project-filter-btn');
+  const activeClass = 'project-filter-btn px-5 py-2 rounded-lg bg-surface-container-highest text-primary font-label-caps text-label-caps shadow-sm transition-all font-bold';
+  const idleClass = 'project-filter-btn px-5 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors';
 
-  buttons.forEach(btn => {
+  buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const selectedFilter = btn.getAttribute('data-filter');
 
-      // Update button active styles
-      buttons.forEach(b => {
-        b.className = 'project-filter-btn px-6 py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors';
-      });
+      buttons.forEach((b) => { b.className = idleClass; });
+      btn.className = activeClass;
 
-      btn.className = 'project-filter-btn px-6 py-2 rounded-lg bg-surface-container-highest text-primary font-label-caps text-label-caps shadow-sm transition-all font-bold';
-
-      // Reactively render updated project cards
       gridContainer.innerHTML = renderProjectCards(projectsData, selectedFilter, uiData);
     });
   });

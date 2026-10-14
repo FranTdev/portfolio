@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Evidencia pendiente">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill="none" stroke="#4edea3" stroke-opacity="0.15" stroke-width="2">
+    <rect x="40" y="40" width="1120" height="550" rx="24"/>
+  </g>
+  <text x="600" y="300" fill="#4edea3" font-family="JetBrains Mono, monospace" font-size="40" font-weight="700" text-anchor="middle">EVIDENCIA</text>
+  <text x="600" y="352" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="22" text-anchor="middle">reemplaza esta imagen con tu captura real</text>
+  <text x="600" y="400" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle">public/evidence/...</text>
+</svg>

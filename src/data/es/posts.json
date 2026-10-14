@@ -1,0 +1,39 @@
+[
+  {
+    "id": "owasp-assessment-webgame",
+    "date": "2026-09-12",
+    "title": "Auditoría OWASP Top 10 en un videojuego web multijugador",
+    "summary": "Cómo estructuré la evaluación de seguridad de una arquitectura cliente-servidor (cliente web + API REST) y convertí los hallazgos en reportes accionables para el equipo de desarrollo.",
+    "tags": ["OWASP Top 10", "Security Testing", "XSS", "SQLi", "QA"],
+    "readingTime": "6 min de lectura",
+    "cover": "evidence/placeholder.svg",
+    "body": "En el semillero de investigación del SENA lidero el aseguramiento de calidad y la seguridad de un videojuego web multijugador. Este es el proceso que seguí para auditar su arquitectura cliente-servidor y su API.\n\n## Alcance de la evaluación\n\nEl objetivo no era solo encontrar fallos técnicos, sino entregar al equipo un **reporte reproducible y priorizado**, con evidencia y pasos de remediación.\n\n- Componentes web (cliente del juego en el navegador).\n- API REST y lógica del servidor.\n- Flujo de autenticación y manejo de sesión.\n- Almacenamiento de datos de jugador.\n\n## Riesgos priorizados (OWASP Top 10)\n\n1. Cross-Site Scripting (XSS) en entradas de usuario renderizadas sin sanitizar.\n2. Inyección SQL/NoSQL en filtros de búsqueda y consultas dinámicas.\n3. Autenticación rota en endpoints que confiaban en el cliente.\n4. Exposición de datos sensibles en respuestas de la API.\n\n> Cada hallazgo incluye severidad, reproducción paso a paso, impacto y una recomendación concreta de mitigación.\n\n![Captura del reporte de hallazgos](evidence/placeholder.svg)\n\n## Verificación y remediación\n\nDespués de cada corrección ejecuté pruebas de regresión para confirmar que el fallo se cerraba sin romper el flujo del juego. El resultado: una estrategia de pruebas documentada y un ciclo de reporte que acelera la respuesta del equipo.",
+    "links": []
+  },
+  {
+    "id": "fastapi-owasp-hardening",
+    "date": "2026-08-20",
+    "title": "Endurecer una API FastAPI: de OWASP a pytest",
+    "summary": "Decisiones de seguridad y pruebas automatizadas del proyecto todo-api: validación de entrada, consultas parametrizadas y una suite de pytest ejecutada en integración continua.",
+    "tags": ["Python", "FastAPI", "OWASP", "pytest", "Clean Architecture"],
+    "readingTime": "5 min de lectura",
+    "cover": "evidence/placeholder.svg",
+    "body": "El proyecto **todo-api-fastapi** nació como un ejercicio de arquitectura limpia, pero lo aproveché para practicar algo más importante: integrar seguridad y pruebas desde el primer commit.\n\n## Decisiones de seguridad\n\n- Modelado con SQLModel y consultas parametrizadas para eliminar la inyección SQL.\n- Validación estricta de entrada con Pydantic en el borde de la API.\n- Separación de capas entre dominio, aplicación e infraestructura.\n- Manejo de errores sin filtrar detalles internos de la implementación.\n\n## Pruebas automatizadas\n\nLa suite corre con pytest y cubre casos funcionales y de integración:\n\n```bash\npytest -q --cov=app\n```\n\n## DevSecOps\n\nTodo se orquesta con Docker Compose y se valida en integración continua, de modo que cada cambio pasa por las mismas pruebas que un entorno real.\n\n![Panel de cobertura de pruebas](evidence/placeholder.svg)",
+    "links": [
+      { "label": "Repositorio", "url": "https://github.com/FranTdev/todo-api-fastapi", "icon": "code" }
+    ]
+  },
+  {
+    "id": "tinylm-contenedores-endurecidos",
+    "date": "2026-07-28",
+    "title": "TinyLM: inferencia LLM local sobre contenedores endurecidos",
+    "summary": "Un microservicio FastAPI en Docker multietapa que ejecuta un modelo GGUF con menos de 2 GB de RAM, aplicando hardening y minimizando la superficie de ataque.",
+    "tags": ["Python", "FastAPI", "Docker", "DevSecOps", "Alpine Linux"],
+    "readingTime": "5 min de lectura",
+    "cover": "evidence/placeholder.svg",
+    "body": "TinyLM es un microservicio de inferencia local pensado para correr en máquinas con recursos limitados, sin depender de servicios externos.\n\n## Objetivos\n\n- Inferencia local con Qwen2.5-1.5B en formato GGUF.\n- Consumo de memoria menor o igual a 2 GB de RAM.\n- API compatible con el estilo de OpenAI (/v1/chat/completions).\n- Imagen final mínima y endurecida.\n\n## Hardening del contenedor\n\n- Build multietapa sobre Alpine Linux para minimizar la superficie de ataque.\n- Usuario sin privilegios y control estricto del heap.\n- Carga perezosa de binarios e inyección idempotente del modelo.\n- Endpoint de salud /health para monitoreo.\n\n```dockerfile\nFROM python:3.12-alpine AS build\n# compilación de dependencias\nFROM python:3.12-alpine\nUSER app\n# runtime mínimo\n```\n\n![Arquitectura del servicio](evidence/placeholder.svg)",
+    "links": [
+      { "label": "Repositorio", "url": "https://github.com/FranTdev/TinyLM", "icon": "code" }
+    ]
+  }
+]

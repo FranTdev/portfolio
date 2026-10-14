@@ -1,0 +1,39 @@
+[
+  {
+    "id": "owasp-assessment-webgame",
+    "date": "2026-09-12",
+    "title": "OWASP Top 10 assessment on a multiplayer web game",
+    "summary": "How I structured the security assessment of a client-server architecture (web client + REST API) and turned the findings into actionable reports for the development team.",
+    "tags": ["OWASP Top 10", "Security Testing", "XSS", "SQLi", "QA"],
+    "readingTime": "6 min read",
+    "cover": "evidence/placeholder.svg",
+    "body": "At the SENA research seedbed I lead quality assurance and security for a multiplayer web game. This is the process I followed to audit its client-server architecture and API.\n\n## Assessment scope\n\nThe goal was not just to find technical flaws, but to deliver the team a **reproducible, prioritized report** with evidence and remediation steps.\n\n- Web components (the in-browser game client).\n- REST API and server-side logic.\n- Authentication and session handling flow.\n- Player data storage.\n\n## Prioritized risks (OWASP Top 10)\n\n1. Cross-Site Scripting (XSS) in user input rendered without sanitization.\n2. SQL/NoSQL injection in search filters and dynamic queries.\n3. Broken authentication in endpoints that trusted the client.\n4. Sensitive data exposure in API responses.\n\n> Each finding includes severity, step-by-step reproduction, impact, and a concrete mitigation recommendation.\n\n![Screenshot of the findings report](evidence/placeholder.svg)\n\n## Verification and remediation\n\nAfter every fix I ran regression tests to confirm the flaw was closed without breaking the game flow. The result: a documented test strategy and a reporting cycle that speeds up the team's response.",
+    "links": []
+  },
+  {
+    "id": "fastapi-owasp-hardening",
+    "date": "2026-08-20",
+    "title": "Hardening a FastAPI API: from OWASP to pytest",
+    "summary": "Security decisions and automated testing in the todo-api project: input validation, parameterized queries, and a pytest suite running in CI.",
+    "tags": ["Python", "FastAPI", "OWASP", "pytest", "Clean Architecture"],
+    "readingTime": "5 min read",
+    "cover": "evidence/placeholder.svg",
+    "body": "The **todo-api-fastapi** project started as a clean architecture exercise, but I used it to practice something more important: integrating security and testing from the very first commit.\n\n## Security decisions\n\n- Modeling with SQLModel and parameterized queries to eliminate SQL injection.\n- Strict input validation with Pydantic at the API boundary.\n- Layer separation between domain, application, and infrastructure.\n- Error handling that never leaks internal implementation details.\n\n## Automated testing\n\nThe suite runs with pytest and covers functional and integration cases:\n\n```bash\npytest -q --cov=app\n```\n\n## DevSecOps\n\nEverything is orchestrated with Docker Compose and validated in continuous integration, so every change goes through the same tests as a real environment.\n\n![Test coverage panel](evidence/placeholder.svg)",
+    "links": [
+      { "label": "Repository", "url": "https://github.com/FranTdev/todo-api-fastapi", "icon": "code" }
+    ]
+  },
+  {
+    "id": "tinylm-contenedores-endurecidos",
+    "date": "2026-07-28",
+    "title": "TinyLM: local LLM inference on hardened containers",
+    "summary": "A FastAPI microservice in multi-stage Docker that runs a GGUF model in under 2 GB of RAM, applying hardening and minimizing the attack surface.",
+    "tags": ["Python", "FastAPI", "Docker", "DevSecOps", "Alpine Linux"],
+    "readingTime": "5 min read",
+    "cover": "evidence/placeholder.svg",
+    "body": "TinyLM is a local inference microservice designed to run on resource-constrained machines without depending on external services.\n\n## Goals\n\n- Local inference with Qwen2.5-1.5B in GGUF format.\n- Memory usage of 2 GB of RAM or less.\n- OpenAI-style compatible API (/v1/chat/completions).\n- Minimal, hardened final image.\n\n## Container hardening\n\n- Multi-stage build on Alpine Linux to minimize the attack surface.\n- Non-root user and strict heap control.\n- Lazy loading of binaries and idempotent model deployment.\n- /health endpoint for monitoring.\n\n```dockerfile\nFROM python:3.12-alpine AS build\n# dependency compilation\nFROM python:3.12-alpine\nUSER app\n# minimal runtime\n```\n\n![Service architecture](evidence/placeholder.svg)",
+    "links": [
+      { "label": "Repository", "url": "https://github.com/FranTdev/TinyLM", "icon": "code" }
+    ]
+  }
+]

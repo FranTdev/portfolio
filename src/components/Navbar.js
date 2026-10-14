@@ -10,6 +10,7 @@ export function renderNavbar(profileData, uiData, currentLang = 'es') {
         </a>
 
         <nav class="hidden md:flex items-center gap-gutter">
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#blog">${uiData.nav.blog}</a>
           <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#projects">${uiData.nav.projects}</a>
           <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#skills">${uiData.nav.skills}</a>
           <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#experience">${uiData.nav.experience}</a>

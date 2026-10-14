@@ -1,37 +1,62 @@
 {
   "nav": {
+    "blog": "Log",
     "projects": "Projects",
     "skills": "Skills",
     "experience": "Experience",
     "contact": "Contact"
   },
   "hero": {
-    "exploreProjects": "Explore Projects",
+    "exploreProjects": "View Projects",
+    "exploreBlog": "View Log",
     "initiateConnection": "Initiate Connection",
-    "sysinfoCmd": "> sysinfo --security",
+    "sysinfoCmd": "> whoami --profile",
     "statusOperational": "STATUS: SECURITY HARDENED",
-    "health": "100% HEALTH"
+    "health": "100% HEALTH",
+    "badges": [
+      { "icon": "shield", "label": "SECURE SDLC ENFORCED", "tone": "primary" },
+      { "icon": "verified_user", "label": "OWASP TOP 10 AUDITED", "tone": "secondary" },
+      { "icon": "bug_report", "label": "QA & TESTING", "tone": "surface" }
+    ],
+    "card": [
+      { "label": "FOCUS", "value": "AppSec & QA", "accent": "primary" },
+      { "label": "BACKEND", "value": "Python, FastAPI, REST", "accent": "primary" },
+      { "label": "SECURITY", "value": "OWASP Top 10, XSS/SQLi", "accent": "secondary" },
+      { "label": "DEVSECOPS", "value": "Docker, GitHub Actions", "accent": "surface" },
+      { "label": "CLOUD", "value": "Azure, AWS", "accent": "surface" }
+    ]
   },
   "skills": {
-    "title": "Technical Arsenal & Cybersecurity",
-    "subtitle": ">> system.security.load_matrix()"
+    "title": "Technical Arsenal & Security",
+    "subtitle": ">> appsec.qa.backend.load_matrix()"
   },
   "projects": {
-    "title": "Featured Projects",
-    "subtitle": "Backend engineering, cybersecurity, cloud infrastructure, and open-source developments.",
+    "title": "Projects & Technical Evidence",
+    "subtitle": "Security assessments, QA, Python backend, and DevSecOps work.",
     "filters": {
       "all": "All",
-      "backend": "Backend & Cloud",
-      "security": "Cybersecurity & DevSecOps",
-      "openSource": "Open Source"
+      "security": "AppSec & QA",
+      "backend": "Backend",
+      "devops": "DevSecOps & Cloud"
     },
     "viewRepo": "View Repository",
     "doc": "Documentation",
     "noProjects": "No projects found for the selected category."
   },
+  "blog": {
+    "eyebrow": "EVIDENCE LOG",
+    "title": "Progress Log",
+    "subtitle": "Notes and evidence from security assessments, QA testing, backend development, and DevSecOps deployments.",
+    "countLabel": "entries",
+    "readMore": "Read more",
+    "readingLabel": "Log",
+    "close": "Close",
+    "empty": "No posts yet. Add entries in src/data/en/posts.json.",
+    "coverPlaceholder": "EVIDENCE"
+  },
   "experience": {
     "title": "Experience, Education & Certifications",
-    "subtitle": "Work history, cybersecurity academic background, and professional achievements."
+    "subtitle": "Work history, security-focused academic background, and professional certifications."
   },
   "contact": {
     "title": "Initiate Secure Connection",
@@ -41,36 +66,5 @@
   "footer": {
     "hosted": "Hosted on GitHub Pages • Built with Vite & Tailwind CSS",
     "rights": "All systems operational and secured."
-  },
-  "tinylm": {
-    "title": "Francisco AI — Live Chat",
-    "subtitle": ">> agent.connect() • AI agent running on own infrastructure",
-    "statusChecking": "CONNECTING...",
-    "statusOnline": "ONLINE",
-    "statusOffline": "NO CONNECTION",
-    "statusStreaming": "GENERATING...",
-    "loading": {
-      "connecting": "Initializing secure agent connection...",
-      "step0": "Initializing network protocol...",
-      "step1": "Establishing TLS secure session...",
-      "step2": "Loading agent context...",
-      "step3": "Warming up model...",
-      "step4": "Connected! Preparing response..."
-    },
-    "offline": {
-      "title": "AGENT UNAVAILABLE",
-      "hint": "The inference server is not available at this time.",
-      "errorDetail": "Agent may be offline or under maintenance.",
-      "retry": "Retry Connection"
-    },
-    "chat": {
-      "welcome": "Hi, I'm Francisco's AI agent. How can I help you?",
-      "placeholder": "Type your question about backend, cybersecurity, or projects...",
-      "you": "You",
-      "poweredBy": "Francisco Tabares — AI Agent",
-      "errorResponse": "[Error getting response. Please try again.]",
-      "emptyResponse": "[Empty response]"
-    },
-    "footnote": "AI Agent running on own infrastructure • May be offline during maintenance"
   }
 }

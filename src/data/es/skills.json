@@ -1,42 +1,59 @@
 [
   {
-    "id": "backend-cloud",
-    "title": "Backend Development & Cloud Architecture",
+    "id": "appsec-qa",
+    "title": "Seguridad de Aplicaciones & QA",
+    "icon": "shield",
+    "variant": "secondary",
+    "skills": [
+      "OWASP Top 10",
+      "Vulnerability Assessment",
+      "Cross-Site Scripting (XSS)",
+      "Inyección SQL / NoSQL",
+      "Autenticación Rota",
+      "Codificación Segura",
+      "Evaluación de Riesgos",
+      "Estrategia y Planes de Prueba",
+      "Pruebas Funcionales y de Regresión",
+      "Pruebas de Rendimiento",
+      "Reporte de Errores"
+    ]
+  },
+  {
+    "id": "backend-python",
+    "title": "Backend Python & APIs",
     "icon": "terminal",
     "variant": "primary",
     "skills": [
       "Python",
       "FastAPI",
-      "Flask",
-      "REST APIs",
-      "C# / .NET 9",
-      "Java / Spring Boot",
+      "APIs REST",
       "SQLModel / Pydantic",
-      "Microsoft Azure",
-      "Amazon Web Services (AWS)",
-      "Clean Architecture & DDD"
+      "SQL & Bases de Datos Relacionales",
+      "Patrones de Arquitectura",
+      "JavaScript",
+      "HTML & CSS",
+      "Documentación Técnica"
     ]
   },
   {
-    "id": "cybersecurity-devsecops",
-    "title": "Ciberseguridad, DevSecOps & Cloud Infrastructure",
-    "icon": "shield",
-    "variant": "secondary",
+    "id": "devsecops-cloud",
+    "title": "DevSecOps & Cloud",
+    "icon": "deployed_code",
+    "variant": "neutral",
     "skills": [
-      "Security Testing",
-      "OWASP Top 10",
-      "ISO 27001 & Gestión Riesgos",
-      "Forense Digital",
       "Docker & Contenedores",
       "CI/CD con GitHub Actions",
-      "Segregación & Hardening de Redes",
+      "Git & Control de Versiones",
       "Linux & Bash",
-      "Hacking Ético"
+      "Microsoft Azure",
+      "Amazon Web Services (AWS)",
+      "Cloudflare",
+      "Endpoint Protection"
     ]
   },
   {
-    "id": "data-engineering-ai",
-    "title": "Bases de Datos, Data Science & Auditoría IA",
+    "id": "data-ai-audit",
+    "title": "Datos & Auditoría de IA",
     "icon": "database",
     "variant": "neutral",
     "skills": [
@@ -48,21 +65,7 @@
       "Scikit-learn & PyTorch",
       "GCI Data Science (UTokyo)",
       "DS4A Data Analytics",
-      "Auditoría & Mitigación de Errores IA"
-    ]
-  },
-  {
-    "id": "qa-tools",
-    "title": "QA, Testing Automatizado & Herramientas",
-    "icon": "bug_report",
-    "variant": "neutral",
-    "skills": [
-      "pytest & xUnit",
-      "QA Lifecycle & Benchmarking",
-      "Pruebas Funcionales y de Rendimiento",
-      "Unity & Game Testing",
-      "Git & GitHub",
-      "Sistemas & Redes LAN"
+      "Auditoría & Mitigación de Errores de IA"
     ]
   }
 ]
