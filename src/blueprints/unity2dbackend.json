@@ -1,0 +1,41 @@
+{
+  "title": "Unity2DBackend",
+  "summary": "An ASP.NET Core server with a SignalR hub, and the Unity scripts that connect to it, for small 2D multiplayer games.",
+  "groups": [
+    { "id": "unity", "label": "Unity client", "desc": "C# scripts that run inside the game." },
+    { "id": "server", "label": "Server", "desc": "The ASP.NET Core app and its real-time hub." },
+    { "id": "contracts", "label": "Shared data", "desc": "Messages that both sides send, with the same field names." },
+    { "id": "tooling", "label": "Tooling", "desc": "Build scripts and containers." }
+  ],
+  "nodes": [
+    { "id": "menu", "group": "unity", "kind": "ui", "label": "MainMenu", "desc": "Picks a name and an avatar before the game starts.", "files": ["scripts/UnityScripts/UI/MainMenu.cs"] },
+    { "id": "netmanager", "group": "unity", "kind": "logic", "label": "NetworkManager", "desc": "Opens the SignalR connection, sends movement and chat, and raises events when data arrives.", "tech": ["SignalR client"], "files": ["scripts/UnityScripts/Networking/NetworkManager.cs", "scripts/UnityScripts/Networking/UnityMainThreadDispatcher.cs"] },
+    { "id": "player", "group": "unity", "kind": "logic", "label": "PlayerController", "desc": "Moves the local player and sends the position only after it moves past a small distance.", "files": ["scripts/UnityScripts/Player/PlayerController.cs", "scripts/UnityScripts/Player/PlayerSetup.cs"] },
+    { "id": "spawner", "group": "unity", "kind": "logic", "label": "NetworkPlayerSpawner", "desc": "Creates, moves and removes the other players.", "files": ["scripts/UnityScripts/Networking/NetworkPlayerSpawner.cs"] },
+    { "id": "chatui", "group": "unity", "kind": "ui", "label": "ChatUIManager", "desc": "Chat box. In proximity mode it hides messages from players more than 10 units away.", "files": ["scripts/UnityScripts/UI/ChatUIManager.cs"] },
+
+    { "id": "program", "group": "server", "kind": "logic", "label": "Program.cs", "desc": "Sets up SignalR, CORS for the Unity editor and WebGL, and the status and health routes.", "tech": ["ASP.NET Core", ".NET 9"], "files": ["src/Unity2D.WebApi/Program.cs"] },
+    { "id": "hub", "group": "server", "kind": "logic", "label": "GameHub", "desc": "Puts every client in the Lobby group and sends movement, chat and leave events to the other players.", "tech": ["SignalR"], "files": ["src/Unity2D.WebApi/Hubs/GameHub.cs"] },
+    { "id": "domain", "group": "server", "kind": "data", "label": "Domain entities", "desc": "Player and InteractiveNode. Not used yet.", "files": ["src/Unity2D.Domain/Entities/Player.cs", "src/Unity2D.Domain/Entities/InteractiveNode.cs"] },
+
+    { "id": "movement", "group": "contracts", "kind": "data", "label": "PlayerMovementDto", "desc": "Player id, name, position, direction and avatar.", "files": ["src/Unity2D.Application/DTOs/PlayerMovementDTO.cs", "scripts/UnityScripts/DTOs/PlayerMovementDto.cs"] },
+    { "id": "chatmsg", "group": "contracts", "kind": "data", "label": "ChatMessageDto", "desc": "Sender, room, text, position and a proximity flag.", "files": ["src/Unity2D.Application/DTOs/ChatMessageDTO.cs", "scripts/UnityScripts/DTOs/ChatMessageDto.cs"] },
+
+    { "id": "dlls", "group": "tooling", "kind": "logic", "label": "build-signalr-unity", "desc": "Builds the SignalR client DLLs for .NET Standard 2.1, to copy into Unity.", "files": ["scripts/build-signalr-unity.sh", "scripts/build-signalr-unity.bat"] },
+    { "id": "docker", "group": "tooling", "kind": "external", "label": "Docker", "desc": "Runs the server on port 5240 as a non-root user. Compose also starts PostgreSQL and Redis, which the code does not use yet.", "tech": ["Docker"], "files": ["Dockerfile", "docker-compose.yml"] }
+  ],
+  "links": [
+    { "from": "menu", "to": "netmanager", "label": "sets name" },
+    { "from": "player", "to": "netmanager", "label": "sends position" },
+    { "from": "chatui", "to": "netmanager", "label": "sends chat" },
+    { "from": "netmanager", "to": "hub", "label": "connects" },
+    { "from": "hub", "to": "netmanager", "label": "broadcasts" },
+    { "from": "netmanager", "to": "spawner", "label": "moves players" },
+    { "from": "netmanager", "to": "chatui", "label": "shows chat" },
+    { "from": "program", "to": "hub", "label": "maps /hubs/game" },
+    { "from": "hub", "to": "movement", "label": "relays" },
+    { "from": "hub", "to": "chatmsg", "label": "relays" },
+    { "from": "dlls", "to": "netmanager", "label": "provides client" },
+    { "from": "docker", "to": "program", "label": "runs" }
+  ]
+}

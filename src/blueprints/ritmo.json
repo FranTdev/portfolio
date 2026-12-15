@@ -1,0 +1,48 @@
+{
+  "title": "Ritmo",
+  "summary": "An Android app for habits, tasks and focus sessions. Everything stays on the phone: no accounts and no internet permission.",
+  "groups": [
+    { "id": "screens", "label": "Screens", "desc": "The six tabs, built with Jetpack Compose." },
+    { "id": "state", "label": "App state", "desc": "One ViewModel holds the state and the focus timer." },
+    { "id": "data", "label": "Data", "desc": "Models, game rules and saving to a file." },
+    { "id": "system", "label": "Android", "desc": "Notifications, alarms and the launcher icon." },
+    { "id": "tools", "label": "Tools", "desc": "Tests and scripts around the app." }
+  ],
+  "nodes": [
+    { "id": "main", "group": "screens", "kind": "ui", "label": "MainActivity", "desc": "The scaffold with the bottom bar and the six tabs.", "tech": ["Jetpack Compose", "Material 3"], "files": ["app/src/main/java/com/fran/ritmo/MainActivity.kt"] },
+    { "id": "today", "group": "screens", "kind": "ui", "label": "Today and Tasks", "desc": "Habits with streaks, and a to-do list with priorities.", "files": ["app/src/main/java/com/fran/ritmo/ui/pantallas/PantallaHoy.kt", "app/src/main/java/com/fran/ritmo/ui/pantallas/PantallaTareas.kt"] },
+    { "id": "focus", "group": "screens", "kind": "ui", "label": "Focus", "desc": "A Pomodoro-style timer drawn as a ring.", "files": ["app/src/main/java/com/fran/ritmo/ui/pantallas/PantallaEnfoque.kt"] },
+    { "id": "progress", "group": "screens", "kind": "ui", "label": "Progress and Achievements", "desc": "Charts for 7 or 30 days, levels and 18 achievements.", "files": ["app/src/main/java/com/fran/ritmo/ui/pantallas/PantallaProgreso.kt", "app/src/main/java/com/fran/ritmo/ui/pantallas/PantallaRecompensas.kt"] },
+    { "id": "theme", "group": "screens", "kind": "ui", "label": "Theme", "desc": "Builds a full light and dark palette from one chosen color.", "files": ["app/src/main/java/com/fran/ritmo/ui/Tema.kt", "app/src/main/java/com/fran/ritmo/ui/pantallas/PantallaAjustes.kt"] },
+
+    { "id": "vm", "group": "state", "kind": "logic", "label": "MainViewModel", "desc": "Holds the app data, runs the focus timer and sends one-time events like celebrations.", "files": ["app/src/main/java/com/fran/ritmo/MainViewModel.kt"] },
+    { "id": "dialog", "group": "state", "kind": "ui", "label": "Habit editor", "desc": "Name, emoji, color, photo, reminder days and focus length.", "files": ["app/src/main/java/com/fran/ritmo/ui/DialogoHabit.kt"] },
+
+    { "id": "models", "group": "data", "kind": "data", "label": "Models", "desc": "Habits, tasks and settings as read-only data, and the streak rules.", "files": ["app/src/main/java/com/fran/ritmo/data/Modelos.kt"] },
+    { "id": "game", "group": "data", "kind": "logic", "label": "Gamification", "desc": "Points with a streak multiplier, levels and achievements.", "files": ["app/src/main/java/com/fran/ritmo/data/Gamificacion.kt"] },
+    { "id": "repo", "group": "data", "kind": "data", "label": "Repository", "desc": "Saves and loads everything as one JSON file in the app's private storage.", "tech": ["kotlinx.serialization"], "files": ["app/src/main/java/com/fran/ritmo/data/Repositorio.kt"] },
+    { "id": "images", "group": "data", "kind": "asset", "label": "Habit photos", "desc": "Resizes a gallery photo to 512 px and keeps a cache.", "files": ["app/src/main/java/com/fran/ritmo/datos/Imagenes.kt"] },
+
+    { "id": "notify", "group": "system", "kind": "external", "label": "Reminders", "desc": "A notification channel and inexact alarms, daily or on chosen days.", "tech": ["AlarmManager"], "files": ["app/src/main/java/com/fran/ritmo/notify/Notificador.kt", "app/src/main/java/com/fran/ritmo/notify/RecordatorioDiario.kt"] },
+    { "id": "icon", "group": "system", "kind": "external", "label": "Launcher icon", "desc": "Switches between ten activity aliases so the app icon follows the theme color.", "files": ["app/src/main/java/com/fran/ritmo/ui/IconosTema.kt", "app/src/main/AndroidManifest.xml"] },
+    { "id": "strings", "group": "system", "kind": "asset", "label": "Translations", "desc": "18 languages, including Arabic and Hebrew from right to left.", "files": ["app/src/main/res/values/strings.xml"] },
+
+    { "id": "tests", "group": "tools", "kind": "logic", "label": "Unit tests", "desc": "114 JVM tests for streaks, tasks, reminders and points.", "tech": ["JUnit"], "files": ["app/src/test/java/com/fran/ritmo/data/"] },
+    { "id": "scripts", "group": "tools", "kind": "logic", "label": "Scripts", "desc": "Python scripts for translations and icons, and a PowerShell script to test on an emulator.", "tech": ["Python", "PowerShell"], "files": ["herramientas/"] }
+  ],
+  "links": [
+    { "from": "main", "to": "vm", "label": "observes" },
+    { "from": "today", "to": "vm", "label": "marks done" },
+    { "from": "focus", "to": "vm", "label": "starts timer" },
+    { "from": "progress", "to": "game", "label": "reads" },
+    { "from": "dialog", "to": "vm", "label": "saves habit" },
+    { "from": "vm", "to": "models", "label": "updates" },
+    { "from": "vm", "to": "game", "label": "awards points" },
+    { "from": "vm", "to": "repo", "label": "saves" },
+    { "from": "dialog", "to": "images", "label": "picks photo" },
+    { "from": "vm", "to": "notify", "label": "schedules" },
+    { "from": "theme", "to": "icon", "label": "changes icon" },
+    { "from": "tests", "to": "models", "label": "checks" },
+    { "from": "scripts", "to": "strings", "label": "fixes" }
+  ]
+}
