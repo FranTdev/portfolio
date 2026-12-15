@@ -40,6 +40,25 @@ function entry(name, node, path, api, dialog) {
       api.run(`view ~/${path}`);
     });
     li.append(b);
+  } else if (node.type === 'world') {
+    li.append(el('span', 'entry-title', node.title));
+    li.append(el('p', 'entry-desc', node.line));
+    if (node.repo) {
+      const a = el('a', 'entry-meta', node.repo.replace(/^https?:\/\/(www\.)?/, ''));
+      a.href = node.repo;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      li.append(a);
+    } else {
+      li.append(el('span', 'entry-meta', 'Private repository'));
+    }
+    const b = el('button', 'entry-action', 'Enter in 3D');
+    b.type = 'button';
+    b.addEventListener('click', () => {
+      dialog.close();
+      api.run(`enter ~/${path}`);
+    });
+    li.append(b);
   } else if (node.type === 'project') {
     li.append(el('span', 'entry-title', name.replace(/\.prj$/, '')));
     if (node.content) li.append(el('p', 'entry-desc', node.content));

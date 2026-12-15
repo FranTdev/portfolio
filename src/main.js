@@ -138,6 +138,32 @@ async function dive(bp) {
   });
 }
 
+// igual que dive(), pero abre el mundo propio del proyecto
+async function diveWorld(node) {
+  const stage = document.getElementById('stage');
+  const r = screen.getBoundingClientRect();
+  const s = stage.getBoundingClientRect();
+  stage.style.transformOrigin = `${r.left - s.left + r.width / 2}px ${r.top - s.top + r.height / 2}px`;
+  input.blur();
+  sound.powerOn();
+  stage.classList.add('diving');
+  const [{ enterWorld }] = await Promise.all([import('./worlds/runtime.js'), sleep(650)]);
+  const back = () => {
+    stage.classList.remove('diving');
+    input.focus();
+  };
+  await enterWorld(node, node.load, {
+    onExit: back,
+    onBlueprint: node.blueprint
+      ? async () => {
+          const bp = (await node.blueprint()).default;
+          const { enterSpace } = await import('./space.js');
+          await enterSpace(bp, { onExit: back });
+        }
+      : null,
+  });
+}
+
 async function mountViewer(box, spec) {
   const { mountViewer: mount } = await import('./viewer.js');
   await mount(box, spec);
@@ -165,7 +191,7 @@ const commands = {
       line(
         names.flatMap((n) => {
           const t = r.node.children[n].type;
-          return [span(t === 'dir' ? n + '/' : n, t), '   '];
+          return [span(t === 'dir' ? n + '/' : n, t === 'world' ? 'project' : t), '   '];
         })
       );
     },
@@ -189,6 +215,11 @@ const commands = {
       const n = r.node;
       if (n.type === 'dir') return line(`cat: is a directory: ${arg}`, 'err');
       if (n.type === 'model') return line(`cat: 3D model. Use  view ${arg}`, 'err');
+      if (n.type === 'world') {
+        line(n.line);
+        line(n.repo ? ['-> ', a(n.repo, n.repo)] : 'Private repository.', n.repo ? '' : 'dim');
+        return line(`Type  enter ${arg}  to step inside.`, 'dim');
+      }
       if (n.type === 'project') {
         if (n.content) line(n.content);
         return line(`Type  enter ${arg}  to step inside.`, 'dim');
@@ -229,10 +260,22 @@ const commands = {
     },
   },
   enter: {
-    desc: 'step inside a project blueprint (.prj)',
+    desc: 'step inside a project (.prj)',
     async run([arg]) {
       if (!arg) return line('usage: enter <project.prj>', 'err');
       const r = resolve(arg);
+      if (r?.node.type === 'world') {
+        const status = line(`loading ${r.node.title}...`, 'dim');
+        try {
+          status.textContent = `entering ${r.node.title}. Press Esc to come back.`;
+          await diveWorld(r.node);
+        } catch (err) {
+          document.getElementById('stage').classList.remove('diving');
+          status.className = 'line err';
+          status.textContent = `enter: failed to load: ${err.message}`;
+        }
+        return;
+      }
       if (!r || r.node.type !== 'project') return line(`enter: not a project: ${arg}`, 'err');
       const status = line('loading blueprint...', 'dim');
       try {
