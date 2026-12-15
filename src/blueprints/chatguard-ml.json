@@ -1,0 +1,53 @@
+{
+  "title": "ChatGuard ML",
+  "summary": "A Rust service that checks each chat message for spam, insults and hate, and keeps a risk score per user. It only suggests an action; the game or bot decides.",
+  "groups": [
+    { "id": "clients", "label": "Clients", "desc": "Who sends messages to check." },
+    { "id": "api", "label": "API", "desc": "HTTP routes with an API key, built with axum." },
+    { "id": "pipeline", "label": "Pipeline", "desc": "The steps each message goes through." },
+    { "id": "rules", "label": "Operator rules", "desc": "Words, commands and limits that each app can set without code." },
+    { "id": "storage", "label": "Storage", "desc": "User state in memory and in SQLite." },
+    { "id": "training", "label": "Training", "desc": "Offline Python scripts for a future real model." }
+  ],
+  "nodes": [
+    { "id": "game", "group": "clients", "kind": "external", "label": "Game server or bot", "desc": "Sends each message and applies the suggested action, for example a Unity server or a Discord bot." },
+    { "id": "playground", "group": "clients", "kind": "ui", "label": "Playground", "desc": "A test page to send messages and edit the rules. Only on when PLAYGROUND=true.", "files": ["service/static/playground.html"] },
+
+    { "id": "routes", "group": "api", "kind": "logic", "label": "routes.rs", "desc": "Routes for analyze, user profile, feedback and rules. Checks the X-API-Key header in constant time.", "tech": ["axum"], "files": ["service/src/api/routes.rs"] },
+    { "id": "handlers", "group": "api", "kind": "logic", "label": "handlers.rs", "desc": "Runs the pipeline for one message and builds the JSON answer.", "files": ["service/src/api/handlers.rs"] },
+    { "id": "config", "group": "api", "kind": "data", "label": "config.rs", "desc": "Reads settings from environment variables, like API_KEY and RULES_PATH.", "files": ["service/src/config.rs", ".env.example"] },
+
+    { "id": "normalizer", "group": "pipeline", "kind": "logic", "label": "Normalizer", "desc": "Cleans the text and undoes tricks to hide words: leetspeak, dots between letters and look-alike letters from other alphabets.", "files": ["service/src/pipeline/normalizer.rs", "service/src/pipeline/anti_evasion.rs"] },
+    { "id": "spam", "group": "pipeline", "kind": "logic", "label": "Spam check", "desc": "Looks at how a user sends messages: flood, repeats and links.", "files": ["service/src/pipeline/spam_check.rs"] },
+    { "id": "classifier", "group": "pipeline", "kind": "logic", "label": "Classifier", "desc": "Scores spam, profanity and hate speech, then adjusts the scores for gaming, community or education. Today it uses small word lists.", "files": ["service/src/ml/inference.rs", "service/src/ml/tokenizer.rs"] },
+    { "id": "risk", "group": "pipeline", "kind": "logic", "label": "Risk engine", "desc": "Adds points for each offence, lowers them over time and picks a severity and an action.", "files": ["service/src/risk/engine.rs"] },
+
+    { "id": "rulesfile", "group": "rules", "kind": "data", "label": "rules.toml", "desc": "Words, phrases, commands, links, limits and profile for each app.", "tech": ["TOML"], "files": ["config/rules.toml"] },
+    { "id": "compiled", "group": "rules", "kind": "logic", "label": "Compiled rules", "desc": "Loads the file, compiles it for fast checks and reloads it on request, without a restart.", "files": ["service/src/rules/compiled.rs", "service/src/rules/file.rs", "service/src/rules/mod.rs"] },
+    { "id": "editor", "group": "rules", "kind": "logic", "label": "Rules editor", "desc": "Saves changes from the API back to rules.toml and keeps its comments. Off by default.", "tech": ["toml_edit"], "files": ["service/src/rules/editor.rs"] },
+
+    { "id": "cache", "group": "storage", "kind": "data", "label": "User cache", "desc": "Recent users and their activity in memory, with a size limit.", "tech": ["moka"], "files": ["service/src/state.rs"] },
+    { "id": "sqlite", "group": "storage", "kind": "data", "label": "SQLite", "desc": "User risk, incidents and feedback. One background thread does all writes, so a request never waits for the disk.", "tech": ["SQLite WAL", "rusqlite"], "files": ["service/src/db/connection.rs", "service/src/db/repository.rs", "service/migrations/001_init.sql"] },
+
+    { "id": "train", "group": "training", "kind": "logic", "label": "train.py", "desc": "Trains a TF-IDF and logistic regression model.", "tech": ["scikit-learn"], "files": ["ml_training/train.py", "ml_training/normalize.py"] },
+    { "id": "export", "group": "training", "kind": "asset", "label": "export.py", "desc": "Exports the model to ONNX and checks it. The Rust service does not load it yet.", "tech": ["ONNX"], "files": ["ml_training/export.py"] }
+  ],
+  "links": [
+    { "from": "game", "to": "routes", "label": "sends message" },
+    { "from": "playground", "to": "routes", "label": "tests" },
+    { "from": "routes", "to": "handlers", "label": "calls" },
+    { "from": "config", "to": "routes", "label": "configures" },
+    { "from": "handlers", "to": "normalizer", "label": "cleans" },
+    { "from": "handlers", "to": "classifier", "label": "scores" },
+    { "from": "handlers", "to": "spam", "label": "checks" },
+    { "from": "handlers", "to": "risk", "label": "decides" },
+    { "from": "handlers", "to": "compiled", "label": "reads rules" },
+    { "from": "compiled", "to": "rulesfile", "label": "loads" },
+    { "from": "editor", "to": "rulesfile", "label": "saves" },
+    { "from": "routes", "to": "editor", "label": "edits" },
+    { "from": "risk", "to": "cache", "label": "updates" },
+    { "from": "handlers", "to": "sqlite", "label": "logs" },
+    { "from": "train", "to": "export", "label": "exports" },
+    { "from": "handlers", "to": "game", "label": "answers" }
+  ]
+}
