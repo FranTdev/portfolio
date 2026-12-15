@@ -36,10 +36,13 @@ machines, mechanical parts and games.`
   projects: dir({
     'CottonOS.prj': project(() => import('./blueprints/cottonos.json'), 'This site, as a live blueprint.'),
     'Algorithms.lnk': link('https://github.com/FranTdev/Algorithms', 'Sorting algorithms in C# with xUnit tests and benchmarks.'),
-    'TinyLM.lnk': link('https://github.com/FranTdev/TinyLM', 'Local LLM inference service in a minimal hardened container.'),
-    'todo-api-fastapi.lnk': link('https://github.com/FranTdev/todo-api-fastapi', 'REST API with FastAPI and clean architecture.'),
-    'Unity2DBackend.lnk': link('https://github.com/FranTdev/Unity2DBackend', 'Real-time multiplayer backend for Unity.'),
-    'WebSocketServer.lnk': link('https://github.com/FranTdev/WebSocketServer', 'Low-latency WebSocket server in .NET.'),
+    'chatguard-ml.prj': project(() => import('./blueprints/chatguard-ml.json'), 'Rust service that checks chat messages for spam, insults and hate. Private repository.'),
+    'Ritmo.prj': project(() => import('./blueprints/ritmo.json'), 'Android app for habits, tasks and focus sessions. Private repository, no longer maintained.'),
+    'TinyLM.lnk': link('https://github.com/FranTdev/TinyLM', 'Runs a small language model on the CPU inside Docker.'),
+    'todo-api-fastapi.lnk': link('https://github.com/FranTdev/todo-api-fastapi', 'To-do REST API with FastAPI, SQLModel and tests.'),
+    'Unity2DBackend.prj': project(() => import('./blueprints/unity2dbackend.json'), 'SignalR server and Unity scripts for 2D multiplayer, as a blueprint.'),
+    'Unity2DBackend.lnk': link('https://github.com/FranTdev/Unity2DBackend', 'SignalR server and Unity scripts for 2D multiplayer games.'),
+    'WebSocketServer.lnk': link('https://github.com/FranTdev/WebSocketServer', 'Multiplayer game server on plain .NET WebSockets and SQLite.'),
   }),
 
   parts: dir({
