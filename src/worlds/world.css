@@ -1,0 +1,35 @@
+/* Mundos de proyecto. Se carga con runtime.js, no en la primera visita.
+   Cada mundo trae su color (--w-fg, --w-accent, --w-bg). */
+
+.world { --fg: var(--w-fg); --glow: color-mix(in srgb, var(--w-fg) 60%, transparent); background: var(--w-bg); }
+.world .sp-btn { background: color-mix(in srgb, var(--w-bg) 85%, transparent); }
+.world .sp-exit { background: var(--w-fg); color: var(--w-bg); }
+.w-head h1 { color: var(--w-fg); }
+.w-head p { color: #d8dcd6; max-width: 46ch; }
+.w-repo, .w-private {
+  display: inline-block;
+  margin-top: 6px;
+  font: 18px/1.2 'VT323', monospace;
+}
+.w-repo { color: var(--w-accent); }
+.w-repo:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.w-private { color: #8f968f; }
+.w-demo, .w-status {
+  position: absolute;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  max-width: min(520px, calc(100vw - 32px));
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.w-demo { bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 52px); color: #c9cfc8; }
+.w-status {
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 26px);
+  color: var(--w-accent);
+  font-family: 'VT323', monospace;
+  font-size: 18px;
+}
+@media (max-width: 700px) {
+  .w-demo { bottom: 104px; }
+  .w-status { bottom: 80px; }
+}
