@@ -35,6 +35,7 @@ machines, mechanical parts and games.`
 
   projects: dir({
     'CottonOS.prj': project(() => import('./blueprints/cottonos.json'), 'This site, as a live blueprint.'),
+    'Algorithms.lnk': link('https://github.com/FranTdev/Algorithms', 'Sorting algorithms in C# with xUnit tests and benchmarks.'),
     'TinyLM.lnk': link('https://github.com/FranTdev/TinyLM', 'Local LLM inference service in a minimal hardened container.'),
     'todo-api-fastapi.lnk': link('https://github.com/FranTdev/todo-api-fastapi', 'REST API with FastAPI and clean architecture.'),
     'Unity2DBackend.lnk': link('https://github.com/FranTdev/Unity2DBackend', 'Real-time multiplayer backend for Unity.'),
