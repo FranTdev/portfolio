@@ -1,0 +1,62 @@
+{
+  "title": "CottonOS",
+  "summary": "This site. A rendered control console with a live terminal inside the screen.",
+  "groups": [
+    { "id": "visitor", "label": "Visitor", "desc": "A person with a browser. Nothing to install." },
+    { "id": "interface", "label": "Interface", "desc": "The page, the console photo and the clickable zones on top of it." },
+    { "id": "terminal", "label": "Terminal", "desc": "The shell that runs inside the CRT screen." },
+    { "id": "graphics", "label": "3D", "desc": "Real-time 3D: the part viewer and this blueprint space. Loaded only when used." },
+    { "id": "render", "label": "Render pipeline", "desc": "The console is modelled and rendered in Blender, then used as a photo." },
+    { "id": "delivery", "label": "Delivery", "desc": "Build and hosting." }
+  ],
+  "nodes": [
+    { "id": "browser", "group": "visitor", "kind": "external", "label": "Browser", "desc": "Loads the page and runs everything locally.", "tech": ["HTML", "JavaScript"] },
+
+    { "id": "html", "group": "interface", "kind": "ui", "label": "index.html", "desc": "Page structure: the photo, the screen, the zones and the quick view sheet.", "files": ["index.html"] },
+    { "id": "css", "group": "interface", "kind": "ui", "label": "crt.css", "desc": "Scanlines, glow, power on and off, and the layout of the stage.", "files": ["src/crt.css"] },
+    { "id": "panel", "group": "interface", "kind": "logic", "label": "panel.js", "desc": "Places every live zone on the photo and shows lamps, switches and pressed keys by cropping other renders.", "files": ["src/panel.js"] },
+    { "id": "quick", "group": "interface", "kind": "ui", "label": "quick.js", "desc": "Quick view: the same content as a plain sheet, for people who do not want the terminal.", "files": ["src/quick.js"] },
+
+    { "id": "main", "group": "terminal", "kind": "logic", "label": "main.js", "desc": "The shell: commands, history, tab completion, boot sequence and power.", "files": ["src/main.js"] },
+    { "id": "fs", "group": "terminal", "kind": "data", "label": "fs.js", "desc": "The file system. All content lives here: files, links, 3D parts and projects.", "files": ["src/fs.js"] },
+    { "id": "sound", "group": "terminal", "kind": "logic", "label": "sound.js", "desc": "Synthesized sounds with Web Audio. No audio files.", "files": ["src/sound.js"], "tech": ["Web Audio"] },
+    { "id": "warp", "group": "terminal", "kind": "logic", "label": "warp.js", "desc": "Bends the screen like a tube with an SVG displacement map.", "files": ["src/warp.js"], "tech": ["SVG filters"] },
+
+    { "id": "viewer", "group": "graphics", "kind": "logic", "label": "viewer.js", "desc": "Draws a part as glowing edges. Hidden lines are removed.", "files": ["src/viewer.js"] },
+    { "id": "space", "group": "graphics", "kind": "logic", "label": "space.js", "desc": "This space. Reads a blueprint and builds blocks, links and moving data.", "files": ["src/space.js"] },
+    { "id": "three", "group": "graphics", "kind": "external", "label": "three.js", "desc": "WebGL library. Downloaded only the first time a 3D view opens.", "tech": ["WebGL"] },
+    { "id": "blueprint", "group": "graphics", "kind": "data", "label": "Blueprints", "desc": "One JSON file per project: groups, blocks and links.", "files": ["src/blueprints/"] },
+
+    { "id": "blend", "group": "render", "kind": "asset", "label": "console.blend", "desc": "The console scene: panels, lamps, switches, keys and the desk.", "files": ["design/console.blend"], "tech": ["Blender"] },
+    { "id": "cycles", "group": "render", "kind": "logic", "label": "Cycles", "desc": "Path-traced renders on the GPU. Three states: off, on and pressed.", "tech": ["Blender Cycles", "OptiX"] },
+    { "id": "webp", "group": "render", "kind": "asset", "label": "Renders", "desc": "base.webp, on.webp and pressed.webp. About 45 KB each.", "files": ["public/console/"] },
+    { "id": "spots", "group": "render", "kind": "data", "label": "Zone map", "desc": "Screen coordinates of every live zone, projected from the Blender camera.", "files": ["src/console-spots.json"] },
+
+    { "id": "vite", "group": "delivery", "kind": "logic", "label": "Vite", "desc": "Bundles the site and splits three.js into its own chunk.", "tech": ["Vite"] },
+    { "id": "actions", "group": "delivery", "kind": "logic", "label": "GitHub Actions", "desc": "Builds on every push to main.", "files": [".github/workflows/deploy.yml"] },
+    { "id": "pages", "group": "delivery", "kind": "external", "label": "GitHub Pages", "desc": "Serves the built site." }
+  ],
+  "links": [
+    { "from": "browser", "to": "html", "label": "loads" },
+    { "from": "html", "to": "main", "label": "starts" },
+    { "from": "main", "to": "fs", "label": "reads" },
+    { "from": "quick", "to": "fs", "label": "reads" },
+    { "from": "main", "to": "panel", "label": "drives" },
+    { "from": "panel", "to": "spots", "label": "places zones" },
+    { "from": "panel", "to": "webp", "label": "crops states" },
+    { "from": "css", "to": "webp", "label": "background" },
+    { "from": "main", "to": "sound", "label": "plays" },
+    { "from": "main", "to": "warp", "label": "bends" },
+    { "from": "main", "to": "viewer", "label": "view" },
+    { "from": "main", "to": "space", "label": "enter" },
+    { "from": "viewer", "to": "three" },
+    { "from": "space", "to": "three" },
+    { "from": "space", "to": "blueprint", "label": "reads" },
+    { "from": "blend", "to": "cycles", "label": "renders" },
+    { "from": "cycles", "to": "webp" },
+    { "from": "blend", "to": "spots", "label": "camera projection" },
+    { "from": "vite", "to": "actions" },
+    { "from": "actions", "to": "pages", "label": "deploys" },
+    { "from": "pages", "to": "browser", "label": "serves" }
+  ]
+}
